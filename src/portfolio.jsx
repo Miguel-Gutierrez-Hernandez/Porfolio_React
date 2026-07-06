@@ -25,6 +25,12 @@ const C = {
   limeBtnText: "#0A3D20",  // Texto sobre lime → ratio 8.9:1 ✓ AAA
 };
 
+// ─── CONFIGURACIÓN DE EMAILJS ──────────────────────────────────
+const EMAILJS_SERVICE_ID  = "service_sqmuycp";
+const EMAILJS_TEMPLATE_ID = "template_ulcrtbi";
+const EMAILJS_PUBLIC_KEY  = "JerGb_ujgzbpzJbRm";
+const CONTACT_EMAIL       = "miguel.gu.her@gmail.com";
+
 const SKILLS = ["Python","Inteligencia Artificial","LLMs","LangChain","Whisper","Git/GitHub","MLflow","AWS","SQLite"];
 
 const PROJECTS = [
@@ -116,7 +122,7 @@ function ProjectImage({ src, alt, emoji, color, containerStyle, imgStyle }) {
 function ProfilePhoto() {
   const [broken, setBroken] = useState(false);
   return (
-    <div style={{ width: 260, height: 300, borderRadius: 20, overflow: "hidden", border: `2px solid ${C.border}`, flexShrink: 0 }}>
+    <div className="profile-photo" style={{ width: 260, maxWidth: "100%", height: 300, borderRadius: 20, overflow: "hidden", border: `2px solid ${C.border}`, flexShrink: 0 }}>
       {!broken ? (
         <img src="/assets/mi-foto.jpg" alt="Miguel Gutiérrez" onError={() => setBroken(true)}
           style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -155,6 +161,9 @@ const CSS = `
   .anim-slide{animation:slideInLeft .55s ease both;}
   .anim-fade{animation:fadeIn .45s ease both;}
 
+  /* Texto del hero forzado a la izquierda, con posibilidad de salto de línea en móvil */
+  .hero-outline{white-space:nowrap;}
+
   /* Nav links — sobre fondo claro */
   .nav-link{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;cursor:pointer;background:none;border:none;padding:4px 0;position:relative;transition:color .2s;}
   .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:${C.mid};transition:width .25s;}
@@ -169,7 +178,6 @@ const CSS = `
 
   /* Tags de habilidad */
   .skill-tag{display:inline-block;padding:7px 18px;border-radius:999px;font-size:13px;font-weight:600;font-family:'Space Grotesk',sans-serif;border:2px solid ${C.midDark};color:${C.midDark};cursor:default;transition:all .2s;}
-  .skill-tag:hover{background:${C.dark};color:${C.bg};border-color:${C.dark};}
 
   /* Pills del stack */
   .tech-pill{display:inline-block;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;font-family:'Space Grotesk',sans-serif;background:${C.bg};color:${C.dark};border:2px solid ${C.border};}
@@ -185,8 +193,9 @@ const CSS = `
   /* Botones */
   .btn-primary{display:inline-block;padding:14px 32px;background:${C.ctaBg};color:${C.ctaText};border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:background .2s,transform .2s;}
   .btn-primary:hover{background:${C.dark};transform:translateY(-2px);}
+  .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;}
 
-  .btn-secondary{display:inline-block;padding:13px 28px;background:${C.limeBtnBg};color:${C.limeBtnText};border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;transition:all .2s;margin-left:12px;}
+  .btn-secondary{display:inline-block;padding:13px 28px;background:${C.limeBtnBg};color:${C.limeBtnText};border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;transition:all .2s;}
   .btn-secondary:hover{background:transparent;border-color:${C.limeBtnText};transform:translateY(-2px);}
 
   .btn-back{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:transparent;color:${C.limeOnDark};border:2px solid ${C.limeOnDark}66;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s;}
@@ -215,17 +224,28 @@ const CSS = `
   .card-link{background:none;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;padding:0;transition:opacity .2s;}
   .card-link:hover{opacity:.7;}
 
+  .error-msg{padding:14px 18px;background:rgba(220,80,80,.12);border:1px solid rgba(220,80,80,.4);border-radius:12px;color:#F5B8B8;font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;}
+
   @media(max-width:900px){
+    nav{padding-left:24px!important;padding-right:24px!important;}
     .hero-name{font-size:clamp(40px,9vw,70px)!important;}
     .proj-grid{grid-template-columns:1fr 1fr!important;}
-    .about-flex{flex-direction:column!important;}
+    .about-flex{flex-direction:column!important;gap:36px!important;}
+    .profile-photo{width:100%!important;max-width:280px;height:280px!important;margin:0 auto;}
     .nav-links{display:none!important;}
     .detail-grid{grid-template-columns:1fr!important;}
     .related-grid{grid-template-columns:1fr!important;}
+    .page-pad{padding-left:28px!important;padding-right:28px!important;}
+    section{padding-top:64px!important;padding-bottom:64px!important;}
   }
   @media(max-width:600px){
+    nav{padding-left:18px!important;padding-right:18px!important;}
     .proj-grid{grid-template-columns:1fr!important;}
     .page-pad{padding-left:20px!important;padding-right:20px!important;}
+    .hero-outline{white-space:normal!important;}
+    .hero-actions{flex-direction:column!important;align-items:flex-start!important;}
+    .hero-actions button{width:100%;text-align:center;}
+    .social-row{flex-wrap:wrap!important;gap:18px!important;}
   }
 `;
 
@@ -237,22 +257,24 @@ function ProjectDetail({ project: p, onBack, onProjectClick }) {
   return (
     <>
       {/* Header oscuro */}
-      <div style={{ background: C.heroBg, padding: "100px 48px 60px", position: "relative", overflow: "hidden" }} className="page-pad">
+      <div style={{ background: C.heroBg, padding: "100px 48px 60px", position: "relative", overflow: "hidden", textAlign: "left" }} className="page-pad">
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(135deg,${p.color}30,transparent)`, pointerEvents: "none" }} />
-        <div style={{ maxWidth: 860, margin: "0 auto", position: "relative", zIndex: 1 }}>
-          <button className="btn-back anim-fade" onClick={onBack} style={{ marginBottom: 36 }}>
-            ← Volver al portfolio
-          </button>
-          <div className="anim-slide" style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 24 }}>
+        <div style={{ maxWidth: 860, margin: "0 auto", marginLeft: 0, position: "relative", zIndex: 1 }}>
+          <div style={{ display: "flex", justifyContent: "flex-start" }}>
+            <button className="btn-back anim-fade" onClick={onBack} style={{ marginBottom: 36 }}>
+              ← Volver al portfolio
+            </button>
+          </div>
+          <div className="anim-slide" style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 24, justifyContent: "flex-start" }}>
             <span style={{ fontSize: 52 }}>{p.emoji}</span>
-            <div>
+            <div style={{ textAlign: "left" }}>
               <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: C.heroAccent }}>{p.tag}</span>
               <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px,5vw,50px)", fontWeight: 700, letterSpacing: "-.03em", color: C.textLight, lineHeight: 1.1, marginTop: 6 }}>
                 {p.title}
               </h1>
             </div>
           </div>
-          <div className="anim-fade" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+          <div className="anim-fade" style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "flex-start" }}>
             {[["Año", p.year], ["Rol", p.role]].map(([label, val]) => (
               <div key={label} style={{ background: "rgba(255,255,255,0.08)", padding: "10px 20px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.14)" }}>
                 <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 10, fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: C.sage, marginBottom: 3 }}>{label}</div>
@@ -263,22 +285,45 @@ function ProjectDetail({ project: p, onBack, onProjectClick }) {
         </div>
       </div>
 
-      {/* Imagen del proyecto con fallback */}
+      {/* Imagen del proyecto */}
       <div style={{ background: C.white, borderBottom: `1px solid ${C.border}` }}>
-        <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 48px" }} className="page-pad">
+        <div style={{ maxWidth: 1040, margin: "0 auto" }} className="page-pad">
           <ProjectImage
             src={p.image} alt={p.title} emoji={p.emoji} color={p.color}
-            containerStyle={{ width: "100%", height: 360, borderRadius: "0 0 20px 20px", border: `2px solid ${C.border}`, borderTop: "none" }}
+            containerStyle={{ 
+              width: "100%", 
+              height: "clamp(250px, 45vh, 450px)",
+              borderRadius: "0 0 16px 16px", 
+              border: `2px solid ${C.border}`, 
+              borderTop: "none",
+              background: C.bg
+            }}
+            imgStyle={{ objectFit: "contain", padding: "5px" }} 
           />
         </div>
       </div>
 
       {/* Contenido */}
-      <div style={{ maxWidth: 860, margin: "0 auto", padding: "60px 48px 100px" }} className="page-pad">
-
-        <div style={{ marginBottom: 56 }}>
-          <span className="section-label">Descripción</span>
-          <p style={{ fontSize: 18, color: C.sub, lineHeight: 1.9, maxWidth: 680 }}>{p.longDesc}</p>
+      <div style={{ maxWidth: 1040, margin: "0 auto", padding: "60px 48px 80px" }} className="page-pad">
+        
+        {/* CAJA DE DESCRIPCIÓN CENTRADA */}
+        <div style={{ 
+          marginBottom: 64, 
+          display: "flex", 
+          flexDirection: "column", 
+          alignItems: "center", /* Centra el contenido horizontalmente */
+          textAlign: "center"   /* Centra el texto */
+        }}>
+          <span className="section-label">Descripción del Proyecto</span>
+          <p style={{ 
+            fontSize: 17, 
+            color: C.sub, 
+            lineHeight: 1.8, 
+            maxWidth: 800, 
+            margin: "0 auto" /* Asegura que el bloque de texto esté centrado en la pantalla */
+          }}>
+            {p.longDesc}
+          </p>
         </div>
 
         <div className="detail-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, marginBottom: 80 }}>
@@ -319,13 +364,13 @@ function ProjectDetail({ project: p, onBack, onProjectClick }) {
             <div className="related-grid" style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(related.length, 2)}, 1fr)`, gap: 20 }}>
               {related.map((pr, i) => (
                 <div key={i} className="related-card" onClick={() => onProjectClick(pr)} role="button" tabIndex={0} onKeyDown={e => e.key === "Enter" && onProjectClick(pr)}>
-                  
-                  {/* Aquí está el componente que genera la IMAGEN en la sección "Más proyectos" */}
+
                   <ProjectImage
                     src={pr.image} alt={pr.title} emoji={pr.emoji} color={pr.color}
-                    containerStyle={{ width: "100%", height: 120, borderRadius: 10, marginBottom: 16, border: `1.5px solid ${C.border}` }}
+                    containerStyle={{ width: "100%", height: 120, borderRadius: 10, marginBottom: 16, border: `1.5px solid ${C.border}`, background: C.bg }}
+                    imgStyle={{ objectFit: "contain", padding: "0px" }}
                   />
-                  
+
                   <span style={{ fontSize: 10, fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, color: pr.color, letterSpacing: ".1em", textTransform: "uppercase" }}>{pr.tag}</span>
                   <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 16, fontWeight: 700, margin: "7px 0 8px", color: C.dark }}>{pr.title}</h3>
                   <p style={{ color: C.sub, fontSize: 13, lineHeight: 1.65, flex: 1 }}>{pr.desc}</p>
@@ -345,6 +390,8 @@ export default function Portfolio() {
   const [scrolled, setScrolled]             = useState(false);
   const [form, setForm]                     = useState({ name: "", email: "", message: "" });
   const [sent, setSent]                     = useState(false);
+  const [sending, setSending]               = useState(false);
+  const [error, setError]                   = useState("");
   const [currentProject, setCurrentProject] = useState(null);
 
   useEffect(() => {
@@ -368,14 +415,37 @@ export default function Portfolio() {
     setTimeout(() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }), 80);
   };
 
-  const submit = () => {
+  const submit = async () => {
     if (!form.name || !form.email) return;
-    setSent(true);
-    setForm({ name: "", email: "", message: "" });
-    setTimeout(() => setSent(false), 4000);
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            from_name: form.name,
+            from_email: form.email,
+            message: form.message,
+            to_email: CONTACT_EMAIL,
+          },
+        }),
+      });
+      if (!res.ok) throw new Error("Fallo en el envío");
+      setSent(true);
+      setForm({ name: "", email: "", message: "" });
+      setTimeout(() => setSent(false), 4000);
+    } catch (err) {
+      setError(`No se pudo enviar el mensaje automáticamente. Escríbeme directamente a ${CONTACT_EMAIL}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
-  const onDark = !!currentProject || (!scrolled && !currentProject && false); 
   const navOnDark = currentProject != null;
 
   return (
@@ -388,9 +458,9 @@ export default function Portfolio() {
         padding: "18px 48px", display: "flex", justifyContent: "space-between", alignItems: "center",
         background: navOnDark
           ? "rgba(11,33,22,.95)"
-          : scrolled ? "rgba(247,250,245,.94)" : "rgba(11,33,22,.0)",
-        backdropFilter: (scrolled || navOnDark) ? "blur(14px)" : "none",
-        borderBottom: scrolled ? `1px solid ${C.border}` : navOnDark ? "1px solid rgba(255,255,255,.08)" : "none",
+          : scrolled ? "rgba(247,250,245,.94)" : "rgba(11,33,22,.4)", 
+        backdropFilter: "blur(14px)", 
+        borderBottom: scrolled ? `1px solid ${C.border}` : navOnDark ? "1px solid rgba(255,255,255,.08)" : "1px solid rgba(255,255,255,.05)", 
         transition: "all .3s ease",
       }}>
         <button onClick={() => { setCurrentProject(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
@@ -409,21 +479,21 @@ export default function Portfolio() {
       ) : (
         <>
           {/* ── HERO ── */}
-          <section id="hero" className="page-pad" style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "120px 48px 80px", position: "relative", overflow: "hidden", background: C.heroBg }}>
+          <section id="hero" className="page-pad" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "flex-start", padding: "120px 48px 80px", position: "relative", overflow: "hidden", background: C.heroBg }}>
             <div className="hero-blob" />
-            <div style={{ maxWidth: 880, position: "relative", zIndex: 1 }}>
+            <div style={{ maxWidth: 880, width: "100%", position: "relative", zIndex: 1, textAlign: "left" }}>
               <span className="anim-1" style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: C.heroAccent, marginBottom: 14, display: "block" }}>
                 Programador · IA aplicada
               </span>
-              <h1 className="hero-name anim-2" style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(48px,8.5vw,96px)", fontWeight: 700, lineHeight: 1.02, letterSpacing: "-.04em", marginBottom: 28, color: C.textLight }}>
+              <h1 className="hero-name anim-2" style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(48px,8.5vw,96px)", fontWeight: 700, lineHeight: 1.02, letterSpacing: "-.04em", marginBottom: 28, color: C.textLight, textAlign: "left" }}>
                 Hola, soy<br />
                 <span style={{ color: C.limeOnDark }}>Miguel</span><br />
-                <span style={{ WebkitTextStroke: `2.5px ${C.textLight}`, color: "transparent", whiteSpace: "nowrap" }}>Gutiérrez{"\u00a0"}Hernández.</span>
+                <span className="hero-outline" style={{ WebkitTextStroke: `2.5px ${C.textLight}`, color: "transparent" }}>Gutiérrez{"\u00a0"}Hernández.</span>
               </h1>
-              <p className="anim-2" style={{ fontSize: 19, color: C.sage, maxWidth: 500, lineHeight: 1.8, marginBottom: 44 }}>
+              <p className="anim-2" style={{ fontSize: 19, color: C.sage, maxWidth: 500, lineHeight: 1.8, marginBottom: 44, textAlign: "left" }}>
                 Creo herramientas y proyectos de IA aplicada para automatizar procesos y resolver problemas reales.
               </p>
-              <div className="anim-3">
+              <div className="anim-3 hero-actions" style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "flex-start" }}>
                 <button className="btn-primary" onClick={() => go("projects")}>Ver proyectos</button>
                 <button className="btn-secondary" onClick={() => go("contact")}>Contactar</button>
               </div>
@@ -433,11 +503,16 @@ export default function Portfolio() {
           {/* ── SOBRE MÍ ── */}
           <section id="about" className="page-pad" style={{ padding: "100px 48px", background: C.white, borderTop: `1px solid ${C.border}` }}>
             <div style={{ maxWidth: 1040, margin: "0 auto" }}>
-              <span className="section-label">Sobre mí</span>
-              <div className="about-flex" style={{ display: "flex", gap: 80, alignItems: "flex-start" }}>
+              {/* La etiqueta "Sobre mí" ya no va aquí arriba */}
+              
+              <div className="about-flex" style={{ display: "flex", gap: 64, alignItems: "flex-start" }}>
                 <ProfilePhoto />
                 <div style={{ flex: 1 }}>
-                  <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 38, fontWeight: 700, letterSpacing: "-.03em", lineHeight: 1.2, marginBottom: 20, color: C.dark }}>
+                  
+                  {/* LA PONEMOS AQUÍ: alineada con el texto y más grande (fontSize: 15) */}
+                  <span className="section-label" style={{ fontSize: 15, marginBottom: 16 }}>Sobre mí</span>
+                  
+                  <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(28px, 4vw, 38px)", fontWeight: 700, letterSpacing: "-.03em", lineHeight: 1.2, marginBottom: 20, color: C.dark }}>
                     Construyo ideas,<br /><span style={{ color: C.mid }}>línea a línea.</span>
                   </h2>
                   <p style={{ color: C.sub, fontSize: 16, lineHeight: 1.9, marginBottom: 36 }}>
@@ -497,22 +572,23 @@ export default function Portfolio() {
                   <input className="field" placeholder="Tu nombre"     value={form.name}    onChange={e => setForm({ ...form, name: e.target.value })} />
                   <input className="field" type="email" placeholder="tu@email.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
                   <textarea className="field" rows={5} placeholder="Cuéntame sobre tu proyecto…" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
-                  <button onClick={submit} className="btn-primary" style={{ alignSelf: "flex-start" }}>
-                    Enviar mensaje
+                  {error && <div className="error-msg">{error}</div>}
+                  <button onClick={submit} className="btn-primary" disabled={sending} style={{ alignSelf: "flex-start" }}>
+                    {sending ? "Enviando…" : "Enviar mensaje"}
                   </button>
                 </div>
                               )}
-                              <div style={{ marginTop: 60, paddingTop: 36, borderTop: "1px solid rgba(255,255,255,.1)", display: "flex", gap: 28 }}>
+                              <div className="social-row" style={{ marginTop: 60, paddingTop: 36, borderTop: "1px solid rgba(255,255,255,.1)", display: "flex", gap: 28 }}>
                   {/* 👇 Mapeamos un array de objetos con nombre y URL */}
                   {[
-                    { name: "LinkedIn", url: "www.linkedin.com/in/miguel-gutierrez-hernandez" },
+                    { name: "LinkedIn", url: "https://www.linkedin.com/in/miguel-gutierrez-hernandez" },
                     { name: "GitHub", url: "https://github.com/Miguel-Gutierrez-Hernandez" }
                   ].map(social => (
-                    <a 
-                      key={social.name} 
-                      href={social.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="social-btn"
                       style={{ textDecoration: "none" }}
                     >
